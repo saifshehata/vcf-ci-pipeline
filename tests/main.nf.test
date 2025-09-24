@@ -1,0 +1,33 @@
+nextflow_pipeline {
+
+    name "Test Workflow main.nf"
+    script "main.nf"
+
+    test("Should run without failures") {
+
+        when {
+            params {
+                // define parameters here. Example: 
+                outdir = "tests/results"
+                reads_bam = "${projectDir}/data/sample_bams.txt"
+
+                samtools_out_bam = SAMTOOLS_INDEX.out.collect {it[0]}
+                samtools_out_index = SAMTOOLS_INDEX.out.collect {it[1]}
+
+                // Reference files
+                ref_fasta = "${projectDir}/data/ref/ref.fasta"
+                ref_index = "${projectDir}/data/ref/ref.fasta.fai"
+                ref_dict = "${projectDir}/data/ref/ref.dict"
+                intervals = "${projectDir}/data/ref/intervals.bed"
+
+
+            }
+        }
+
+        then {
+            assert workflow.success
+        }
+
+    }
+
+}

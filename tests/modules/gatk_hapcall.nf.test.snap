@@ -1,0 +1,33 @@
+{
+    "Should run without failures": {
+        "content": [
+            {
+                "0": [
+                    "reads_father.bam.vcf:md5,dc5f899b53199d9d46c4bbefca926d1f",
+                    "reads_mother.bam.vcf:md5,6ce328b62ca39c9a192dd3a4c62d4816",
+                    "reads_son.bam.vcf:md5,7116504c7a8aff32e87d0d4b0f2e5709"
+                ],
+                "1": [
+                    "reads_father.bam.vcf.idx:md5,86d0d57a7b1be54cb65b284b9d315105",
+                    "reads_mother.bam.vcf.idx:md5,bee6becaa1b974f40f14a5ece0753cf4",
+                    "reads_son.bam.vcf.idx:md5,dc1b2e85b1739942bc2b81c33427822b"
+                ],
+                "idx": [
+                    "reads_father.bam.vcf.idx:md5,86d0d57a7b1be54cb65b284b9d315105",
+                    "reads_mother.bam.vcf.idx:md5,bee6becaa1b974f40f14a5ece0753cf4",
+                    "reads_son.bam.vcf.idx:md5,dc1b2e85b1739942bc2b81c33427822b"
+                ],
+                "vcf": [
+                    "reads_father.bam.vcf:md5,dc5f899b53199d9d46c4bbefca926d1f",
+                    "reads_mother.bam.vcf:md5,6ce328b62ca39c9a192dd3a4c62d4816",
+                    "reads_son.bam.vcf:md5,7116504c7a8aff32e87d0d4b0f2e5709"
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.2",
+            "nextflow": "25.04.7"
+        },
+        "timestamp": "2025-09-24T15:52:15.121275098"
+    }
+}

@@ -1,0 +1,57 @@
+nextflow_process {
+
+    name "Test Process GATK_HAPLOTYPECALLER"
+    script "modules/gatk_hapcall.nf"
+    process "GATK_HAPLOTYPECALLER"
+
+    test("Should run without failures") {
+
+        when {
+            params {
+                // define parameters here. Example:
+                outdir = "tests/results"
+                // params.reads_bam = "${projectDir}/results/*.bam"
+                // params.reads_bam_index = "${projectDir}/results/*.bam.bai"
+
+                // params.reads_bam = SAMTOOLS_INDEX.out.collect {it[0]}
+                // params.reads_bam_index = SAMTOOLS_INDEX.out.collect {it[1]}
+
+                // Reference files
+                params.ref_fasta = "${projectDir}/data/ref/ref.fasta"
+                params.ref_index = "${projectDir}/data/ref/ref.fasta.fai"
+                params.ref_dict = "${projectDir}/data/ref/ref.dict"
+                params.intervals = "${projectDir}/data/ref/intervals.bed"
+
+                
+
+            }
+            process {
+                """
+                // define inputs of the process here
+                input[0] = Channel.of(
+                    [ file("${projectDir}/results/reads_father.bam"),
+                    file("${projectDir}/results/reads_father.bam.bai") ],
+
+                    [ file("${projectDir}/results/reads_mother.bam"),
+                    file("${projectDir}/results/reads_mother.bam.bai") ],
+
+                    [ file("${projectDir}/results/reads_son.bam"),
+                    file("${projectDir}/results/reads_son.bam.bai") ]
+                )
+                input[1] = Channel.value( file(params.ref_fasta) )
+                input[2] = Channel.value( file(params.ref_index) )
+                input[3] = Channel.value( file(params.ref_dict) )
+                input[4] = Channel.value( file(params.intervals) )
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert process.trace.tasks().size() == 3 // number of output files
+            assert snapshot(process.out).match()
+        }
+
+    }
+
+}
