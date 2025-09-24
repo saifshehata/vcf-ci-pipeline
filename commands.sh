@@ -105,6 +105,19 @@ nf-test test tests/main.nf.test
 touch .gitignore
 code .gitignore
 
+
+# Create a new github repo called 'vcf-ci-pipeline'
+# https://github.com/new
+
+# Push your repo from the command line
+git remote add origin https://github.com/saifshehata/vcf-ci-pipeline.git # add the repo to which you want to push
+git branch -M main # rename master branch to main
+
 git add .
 git commit -m "Minimum working nextflow pipeline with nf-tests"
-git push
+
+git push -u origin main # use 'git push' from now on
+
+
+# Add CI/CD pipeline instructions
+code .github/workflows/ci.yml
