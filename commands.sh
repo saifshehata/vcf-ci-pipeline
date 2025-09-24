@@ -121,3 +121,7 @@ git push -u origin main # use 'git push' from now on
 
 # Add CI/CD pipeline instructions
 code .github/workflows/ci.yml
+
+git add .
+git commit -m "Added CI pipeline"
+git push
